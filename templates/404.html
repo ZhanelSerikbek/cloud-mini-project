@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Бет табылмады</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="card center">
+<h1 class="code404">404</h1>
+<p>Сұралған бет табылмады: <code>{{ path }}</code></p>
+<a class="btn ok" href="/">Басты бетке оралу</a>
+</main>
+</body>
+</html>

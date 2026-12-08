@@ -4,23 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Тапсырмалар тізімі</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+<main class="card">
+<header>
 <h1>Менің тапсырмаларым</h1>
-<form method="post">
-<input name="title" placeholder="Жаңа тапсырма" required>
+<p class="subtitle">«Тапсырмалар тізімі» — Flask негізінде жасалып, бұлттық платформаға (PaaS) орналастырылған шағын веб-қосымша. Тапсырма қосыңыз, орындалды деп белгілеңіз немесе жойыңыз.</p>
+</header>
+<form method="post" class="add-form">
+<input name="title" placeholder="Жаңа тапсырма" maxlength="200" required>
 <button type="submit">Қосу</button>
 </form>
-<ul>
+<ul class="tasks">
   {% for task in tasks %}
-<li>
-  {% if task.done %}<s>{{ task.title }}</s>{% else %}{{ task.title }}{% endif %}
-<a href="/done/{{ loop.index0 }}">Орындалды</a>
-<a href="/delete/{{ loop.index0 }}">Жою</a>
+<li class="{{ 'done' if task.done }}">
+  <span class="title">{% if task.done %}<s>{{ task.title }}</s>{% else %}{{ task.title }}{% endif %}</span>
+  <span class="actions">
+    {% if not task.done %}<a class="btn ok" href="/done/{{ loop.index0 }}">Орындалды</a>{% endif %}
+    <a class="btn del" href="/delete/{{ loop.index0 }}">Жою</a>
+  </span>
 </li>
   {% else %}
-<li>Әзірге тапсырма жоқ.</li>
+<li class="empty">Әзірге тапсырма жоқ.</li>
   {% endfor %}
 </ul>
+<footer>Барлығы: {{ tasks|length }} · Орындалғаны: {{ tasks|selectattr('done')|list|length }}</footer>
+</main>
 </body>
 </html>
