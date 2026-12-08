@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тапсырмалар тізімі</title>
+</head>
+<body>
+<h1>Менің тапсырмаларым</h1>
+<form method="post">
+<input name="title" placeholder="Жаңа тапсырма" required>
+<button type="submit">Қосу</button>
+</form>
+<ul>
+  {% for task in tasks %}
+<li>
+  {% if task.done %}<s>{{ task.title }}</s>{% else %}{{ task.title }}{% endif %}
+<a href="/done/{{ loop.index0 }}">Орындалды</a>
+<a href="/delete/{{ loop.index0 }}">Жою</a>
+</li>
+  {% else %}
+<li>Әзірге тапсырма жоқ.</li>
+  {% endfor %}
+</ul>
+</body>
+</html>
